@@ -159,7 +159,7 @@
       font-weight: 700;
     }
 
-    /* BOTTOM SUB-BAR: Status + This Over Ball Bubbles */
+    /* BOTTOM SUB-BAR: Status + Bowler + This Over Ball Bubbles */
     .sub-bar {
       display: flex;
       justify-content: space-between;
@@ -186,6 +186,25 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .bowler-info {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #dbeafe;
+      margin-right: 6px;
+      padding-right: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+    }
+
+    .bowler-info span {
+      color: #9cb4e0;
+      font-weight: 600;
+      margin-right: 5px;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
     }
 
     .over-label {
@@ -221,7 +240,7 @@
   </style>
 </head>
 <body>
-    <img src="./logo.jpeg" alt="Falcons X" class="tv-logo" />
+  <img src="./logo.jpeg" alt="Falcons X" class="tv-logo" />
 
   <div class="broadcast-wrapper">
     <div class="main-bar">
@@ -243,7 +262,8 @@
     <div class="sub-bar">
       <div class="status-text" id="status">Connecting to match feed...</div>
       <div class="over-container" id="over-container" style="display: none;">
-        <span class="over-label">This Over</span>
+        <div class="bowler-info" id="bowler-info" style="display: none;"><span>Bowl</span><b id="bowler-text"></b></div>
+        <span class="over-label" id="over-label">This Over</span>
         <div id="balls" style="display: flex; gap: 6px;"></div>
       </div>
     </div>
@@ -254,7 +274,7 @@
     const SCORE_TXT_URL = "./score.txt";
 
     function parseScoreTxt(rawText) {
-      const data = { score: "", status: "", batters: [], recent: [], updated: "" };
+      const data = { score: "", status: "", batters: [], bowler: "", recent: [], updated: "" };
       const lines = rawText.split(/\r?\n/);
 
       for (const line of lines) {
@@ -265,6 +285,8 @@
         } else if (line.startsWith("Batters:")) {
           const b = line.replace("Batters:", "").trim();
           data.batters = b ? b.split("|").map(s => s.trim()).filter(Boolean) : [];
+        } else if (line.startsWith("Bowler:")) {
+          data.bowler = line.replace("Bowler:", "").trim();
         } else if (line.startsWith("Recent:")) {
           const r = line.replace("Recent:", "").trim();
           data.recent = r ? r.split(/\s+/).filter(Boolean) : [];
@@ -324,15 +346,33 @@
         // Status
         document.getElementById("status").textContent = data.status || "Match in progress";
 
-        // This Over Ball Bubbles
+        // Bowler + This Over Ball Bubbles
         const overContainer = document.getElementById("over-container");
+        const bowlerInfo = document.getElementById("bowler-info");
+        const bowlerText = document.getElementById("bowler-text");
+        const overLabel = document.getElementById("over-label");
         const ballsEl = document.getElementById("balls");
-        if (data.recent.length > 0) {
+
+        if (data.bowler || data.recent.length > 0) {
           overContainer.style.display = "flex";
-          ballsEl.innerHTML = data.recent
-            .slice(-6)
-            .map(ball => `<span class="ball-pill ${getBallClass(ball)}">${ball}</span>`)
-            .join("");
+
+          if (data.bowler) {
+            bowlerText.textContent = data.bowler;
+            bowlerInfo.style.display = "block";
+          } else {
+            bowlerInfo.style.display = "none";
+          }
+
+          if (data.recent.length > 0) {
+            overLabel.style.display = "inline";
+            ballsEl.innerHTML = data.recent
+              .slice(-6)
+              .map(ball => `<span class="ball-pill ${getBallClass(ball)}">${ball}</span>`)
+              .join("");
+          } else {
+            overLabel.style.display = "none";
+            ballsEl.innerHTML = "";
+          }
         } else {
           overContainer.style.display = "none";
         }
