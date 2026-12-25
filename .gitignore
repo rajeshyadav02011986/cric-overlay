@@ -3,3 +3,6 @@ venv/
 .idea/
 chrome_profile/
 __pycache__/
+
+mc_browser_session/
+.DS_Store
