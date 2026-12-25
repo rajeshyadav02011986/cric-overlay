@@ -22,73 +22,72 @@
     /* Top-right TV channel watermark logo */
     .tv-logo {
       position: fixed;
-      top: 24px;
-      right: 28px;
-      width: 90px;          /* adjust size here if needed */
+      top: 18px;
+      right: 22px;
+      width: 78px;          /* slightly sleeker watermark size */
       height: auto;
-      opacity: 0.9;         /* 1.0 = solid, 0.7 = subtle watermark */
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+      opacity: 0.88;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
       z-index: 1000;
       pointer-events: none;
     }
 
     .broadcast-wrapper {
       position: fixed;
-      bottom: 24px;
+      bottom: 12px;         /* hugs the bottom edge to free up video */
       left: 50%;
       transform: translateX(-50%);
-      width: 92%;
-      max-width: 1180px;
+      width: 94%;
+      max-width: 1240px;
       display: flex;
       flex-direction: column;
-      border-radius: 14px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    /* TOP MAIN BAR */
+    /* SLIM TOP MAIN BAR */
     .main-bar {
       display: flex;
       align-items: center;
-      background: linear-gradient(90deg, rgba(7, 17, 41, 0.96) 0%, rgba(14, 34, 78, 0.96) 55%, rgba(7, 17, 41, 0.96) 100%);
-      min-height: 76px;
-      padding: 0 24px 0 0;
+      background: linear-gradient(90deg, rgba(7, 17, 41, 0.95) 0%, rgba(14, 34, 78, 0.95) 55%, rgba(7, 17, 41, 0.95) 100%);
+      height: 50px;
+      padding: 0 18px 0 0;
       color: #ffffff;
     }
 
     /* Left Gold Accent Badge (Locked to Falcons X) */
     .brand-pill {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
+      align-items: center;
+      gap: 10px;
       background: linear-gradient(135deg, #f7c02b 0%, #e09600 100%);
       color: #071129;
-      padding: 12px 30px 12px 22px;
-      min-width: 160px;
-      height: 76px;
-      clip-path: polygon(0 0, 100% 0, 86% 100%, 0% 100%);
+      padding: 0 26px 0 16px;
+      min-width: 185px;
+      height: 50px;
+      clip-path: polygon(0 0, 100% 0, 90% 100%, 0% 100%);
+      flex-shrink: 0;
     }
 
     .live-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 10px;
+      gap: 5px;
+      font-size: 9px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       background: #c8102e;
       color: #ffffff;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 99px;
-      margin-bottom: 5px;
     }
 
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       background: #ffffff;
       border-radius: 50%;
       animation: pulse 1.3s infinite;
@@ -100,55 +99,53 @@
     }
 
     .team-name {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       line-height: 1;
+      white-space: nowrap;
     }
 
-    /* Center Score Section */
+    /* Center Score Section (inline for minimal height) */
     .score-section {
-      flex: 1.4;
-      padding: 10px 26px;
+      flex: 1.3;
+      padding: 0 18px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: baseline;
+      gap: 12px;
       border-right: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
     }
 
     .primary-score {
-      font-size: 28px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       color: #ffffff;
-      line-height: 1.15;
       white-space: nowrap;
     }
 
     .secondary-score {
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
       color: #9cb4e0;
-      margin-top: 3px;
       white-space: nowrap;
     }
 
-    /* Right Batters Section */
+    /* Right Batters Section (side-by-side to stay slim) */
     .batters-section {
-      flex: 1;
-      padding: 10px 24px;
+      flex: 1.2;
+      padding: 0 18px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      overflow: hidden;
     }
 
     .batter-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: #d6e4ff;
       white-space: nowrap;
@@ -159,23 +156,23 @@
       font-weight: 700;
     }
 
-    /* BOTTOM SUB-BAR: Status + Bowler + This Over Ball Bubbles */
+    /* SLIM BOTTOM SUB-BAR */
     .sub-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: rgba(4, 10, 26, 0.94);
       border-top: 1px solid rgba(247, 192, 43, 0.35);
-      padding: 8px 22px;
-      min-height: 40px;
-      gap: 16px;
+      padding: 0 16px;
+      height: 28px;
+      gap: 12px;
     }
 
     .status-text {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #ffe074;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -184,16 +181,16 @@
     .over-container {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .bowler-info {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #dbeafe;
       margin-right: 6px;
-      padding-right: 12px;
+      padding-right: 10px;
       border-right: 1px solid rgba(255, 255, 255, 0.2);
       white-space: nowrap;
     }
@@ -201,29 +198,29 @@
     .bowler-info span {
       color: #9cb4e0;
       font-weight: 600;
-      margin-right: 5px;
+      margin-right: 4px;
       text-transform: uppercase;
-      font-size: 10.5px;
-      letter-spacing: 0.6px;
+      font-size: 9.5px;
+      letter-spacing: 0.5px;
     }
 
     .over-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: #8ea6d1;
-      margin-right: 4px;
+      margin-right: 2px;
     }
 
     .ball-pill {
-      width: 26px;
-      height: 26px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #ffffff;
       background: #1d3566;
@@ -263,8 +260,8 @@
       <div class="status-text" id="status">Connecting to match feed...</div>
       <div class="over-container" id="over-container" style="display: none;">
         <div class="bowler-info" id="bowler-info" style="display: none;"><span>Bowl</span><b id="bowler-text"></b></div>
-        <span class="over-label" id="over-label">This Over</span>
-        <div id="balls" style="display: flex; gap: 6px;"></div>
+        <span class="over-label" id="over-label">Over</span>
+        <div id="balls" style="display: flex; gap: 4px;"></div>
       </div>
     </div>
   </div>
@@ -314,7 +311,6 @@
         const text = await res.text();
         const data = parseScoreTxt(text);
 
-        // Dark blue section shows full batting team name + score
         const scoreParts = data.score ? data.score.split("|").map(s => s.trim()).filter(Boolean) : [];
         const primaryEl = document.getElementById("primary-score");
         const secondaryEl = document.getElementById("secondary-score");
@@ -327,12 +323,12 @@
 
         if (scoreParts.length > 1) {
           secondaryEl.textContent = scoreParts[1];
-          secondaryEl.style.display = "block";
+          secondaryEl.style.display = "inline";
         } else {
           secondaryEl.style.display = "none";
         }
 
-        // Batters
+        // Batters (side by side)
         const battersEl = document.getElementById("batters");
         if (data.batters.length > 0) {
           battersEl.innerHTML = data.batters
@@ -343,10 +339,8 @@
           battersEl.innerHTML = `<div class="batter-row">—</div>`;
         }
 
-        // Status
         document.getElementById("status").textContent = data.status || "Match in progress";
 
-        // Bowler + This Over Ball Bubbles
         const overContainer = document.getElementById("over-container");
         const bowlerInfo = document.getElementById("bowler-info");
         const bowlerText = document.getElementById("bowler-text");
