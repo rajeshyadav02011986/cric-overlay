@@ -19,6 +19,19 @@
       overflow: hidden;
     }
 
+    /* Top-right TV channel watermark logo */
+    .tv-logo {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      width: 90px;          /* adjust size here if needed */
+      height: auto;
+      opacity: 0.9;         /* 1.0 = solid, 0.7 = subtle watermark */
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+      z-index: 1000;
+      pointer-events: none;
+    }
+
     .broadcast-wrapper {
       position: fixed;
       bottom: 24px;
@@ -44,7 +57,7 @@
       color: #ffffff;
     }
 
-    /* Left Gold Accent Badge */
+    /* Left Gold Accent Badge (Locked to Falcons X) */
     .brand-pill {
       display: flex;
       flex-direction: column;
@@ -94,7 +107,7 @@
       line-height: 1;
     }
 
-    /* Center Score Section (clean stacked hierarchy) */
+    /* Center Score Section */
     .score-section {
       flex: 1.4;
       padding: 10px 26px;
@@ -105,7 +118,7 @@
     }
 
     .primary-score {
-      font-size: 29px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: #ffffff;
@@ -208,6 +221,8 @@
   </style>
 </head>
 <body>
+    <img src="./logo.jpeg" alt="Falcons X" class="tv-logo" />
+
   <div class="broadcast-wrapper">
     <div class="main-bar">
       <div class="brand-pill">
@@ -235,12 +250,8 @@
   </div>
 
   <script>
-    // ==========================================
-    // FLEXIBLE SETTINGS
-    // ==========================================
     const REFRESH_INTERVAL_SEC = 10;
     const SCORE_TXT_URL = "./score.txt";
-    // ==========================================
 
     function parseScoreTxt(rawText) {
       const data = { score: "", status: "", batters: [], recent: [], updated: "" };
@@ -281,13 +292,13 @@
         const text = await res.text();
         const data = parseScoreTxt(text);
 
-        // Split "FALCONS X 142/3 (15.4 ov) | TITANS 168/6 (20 ov)" into clean primary + secondary lines
+        // Dark blue section shows full batting team name + score
         const scoreParts = data.score ? data.score.split("|").map(s => s.trim()).filter(Boolean) : [];
         const primaryEl = document.getElementById("primary-score");
         const secondaryEl = document.getElementById("secondary-score");
 
         if (scoreParts.length > 0) {
-          primaryEl.textContent = scoreParts[0].replace(/^FALCONS\s*X\s*/i, "").trim() || scoreParts[0];
+          primaryEl.textContent = scoreParts[0];
         } else {
           primaryEl.textContent = "No Score Yet";
         }
