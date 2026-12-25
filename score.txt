@@ -1,6 +1,5 @@
 Score: Falcons X
-Status: Waiting for next match...
-Batters:
-Bowler:
-Recent:
-Updated: Waiting for live feed
+Status: No match scheduled today
+Batters: 
+Recent: 
+Updated: 2026-12-25 22:10:34
