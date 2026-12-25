@@ -1,0 +1,5 @@
+.venv/
+venv/
+.idea/
+chrome_profile/
+__pycache__/
