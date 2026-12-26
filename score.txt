@@ -1,5 +1,5 @@
 Score: Reconnecting...
-Status: too many values to unpack (expected 4)
+Status: Page.goto: net::ERR_NETWORK_CHANGED at https://cricheroes.co
 Batters: 
 Recent: 
-Updated: 2026-12-26 17:02:34
+Updated: 2026-12-26 17:03:02
