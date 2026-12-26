@@ -1,7 +1,5 @@
 Score: Reconnecting...
-Status: Page.goto: Timeout 60000ms exceeded.
-Call log:
-  - navigatin
+Status: too many values to unpack (expected 4)
 Batters: 
 Recent: 
-Updated: 2026-12-26 14:46:43
+Updated: 2026-12-26 14:47:17
