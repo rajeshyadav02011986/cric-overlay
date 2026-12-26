@@ -1,5 +1,5 @@
 Score: Falcons X
-Status: Match scheduled at 12:30 PM
+Status: Waiting for match to start...
 Batters: 
 Recent: 
-Updated: 2026-12-26 12:25:36
+Updated: 2026-12-26 12:25:38
