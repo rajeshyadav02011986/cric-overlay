@@ -1,5 +1,5 @@
-Score: Reconnecting...
-Status: too many values to unpack (expected 4)
+Score: Falcons X
+Status: No match scheduled today
 Batters: 
 Recent: 
-Updated: 2026-12-26 17:46:39
+Updated: 2026-12-26 17:47:27
