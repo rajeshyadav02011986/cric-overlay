@@ -1,5 +1,5 @@
-Score: Falcons X
-Status: Waiting for match to start...
+Score: Reconnecting...
+Status: too many values to unpack (expected 4)
 Batters: 
 Recent: 
-Updated: 2026-12-26 13:12:55
+Updated: 2026-12-26 13:13:06
